@@ -12,7 +12,8 @@ import sys
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path(
+from pathlib import Path
+
 HERE = Path(__file__).resolve().parent
 CFG = HERE / "channels.json"
 TIMEOUT = 60
@@ -141,9 +142,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(raw)))
-                    self.end_headers()
-                    self.wfile.write(raw)
-                    return
+                self.end_headers()
+                self.wfile.write(raw)
+                return
             except urllib.error.HTTPError as e:
                 msg = e.read().decode("utf-8", "replace")[:150].replace("\n", " ")
                 errs.append("%s:%d %s" % (c["name"], e.code, msg))
