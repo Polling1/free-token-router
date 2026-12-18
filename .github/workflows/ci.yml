@@ -1,0 +1,13 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: compile
+        run: python3 -m py_compile free_router.py
+      - name: config schema
+        run: python3 -c "import json;d=json.load(open('channels.example.json'));assert len(d['channels'])>=10;assert all({'name','base_url','model','api_key'} <= set(c) for c in d['channels'])"
