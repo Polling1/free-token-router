@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+router.log
+# channels.json 含 Key，不进仓库；只提交 channels.example.json
+channels.json
